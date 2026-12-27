@@ -13,11 +13,11 @@ namespace Shape {
       case "Dot":
         return undefined
       case "Circle": {
-        const r = shape.fields.radius
+        const r = shape.value.radius
         return 2 * Math.PI * (r * r)
       }
       case "Rectangle":
-        return shape.fields.a * shape.fields.b
+        return shape.value.a * shape.value.b
     }
   }
 }
@@ -47,5 +47,15 @@ describe("shape area", () => {
     const act = Shape.area(bdot)
     const exp = undefined
     expect(act).toStrictEqual(exp)
+  })
+})
+
+describe("UnionCase.create", () => {
+  test("keeps an explicit value property when no payload is supplied", () => {
+    expect(UnionCase.create("Dot")).toStrictEqual({ case: "Dot", value: undefined })
+  })
+
+  test.each([0, false, "", null])("preserves %p as the value", (value) => {
+    expect(UnionCase.create("Data", value)).toStrictEqual({ case: "Data", value })
   })
 })
