@@ -32,7 +32,7 @@ export namespace Deferred {
         return inProgress()
 
       case "Resolved":
-        return resolved(deferred.fields)
+        return resolved(deferred.value)
     }
   }
 }
