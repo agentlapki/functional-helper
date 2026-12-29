@@ -1,4 +1,5 @@
 import UnionCase from "./union"
+import UnionCaseExt from "./unionCaseExt"
 import Result from "./result"
 import Pair from "./pair"
 import Option from "./option"
@@ -12,6 +13,7 @@ import Mutex from "./mutex"
 
 export {
   UnionCase,
+  UnionCaseExt,
   Result,
   Pair,
   Option,
